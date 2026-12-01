@@ -121,11 +121,12 @@ $settings = @{
     # What scripts\play.ps1 sets: the fork's newer, faster ways.
     VICTORY_TEXTURE_NO_WAIT = '1'; VICTORY_RELAY = "$Relay"; VICTORY_WIDE_BACK = '1'; VICTORY_CARD_REHASH_RUNS = '1'
     VICTORY_JOIN_COPIES = '1'; VICTORY_INDIRECT_WINDOW = '1'; VICTORY_RELAY_COPY = '1'; VICTORY_CARD_STEPS = '2'
-    VICTORY_INDIRECT_BATCH = '2'; VICTORY_MAP_THREADS = '1'; VICTORY_TITLE_PRIORITIES = '0'; VICTORY_CARD_AWAKE = '1'
+    VICTORY_INDIRECT_BATCH = '2'; VICTORY_MAP_THREADS = '1'; VICTORY_TITLE_PRIORITIES = '0'; VICTORY_CARD_AWAKE = '0'
     VICTORY_SHOW_AFTER = '1'; VICTORY_D3D12_DRED = 'light'; VICTORY_SKIP_PIPELINES = 'none'
-    # Thin lists (calls written down, translated by other threads) have no host
-    # list of their own; the FidelityFX upscaler records into the list it is
-    # handed, so it needs real ones (`-Thin 0`).
+    # Thin lists (calls written down, translated by other threads). The host
+    # FidelityFX upscaler's dispatch is written down too and run by those
+    # threads (`external::defer`), so it no longer needs `-Thin 0`: measured
+    # here, same scene, 110.5 ms a frame with 0 against 96.9 with 1.
     VICTORY_THIN = "$Thin"; VICTORY_JOIN_PARTS = '8'; VICTORY_UPLOAD_AHEAD = '1'
     # The display the title renders for. The fork's default is the PC's own
     # display now (crates\victory-gpu\src\dxgi.rs); this is the 8 GB choice.
@@ -209,8 +210,8 @@ if ($FrameGen) {
 # The PC FidelityFX, in place of the console upscaler (`amd_fidelityfx_upscaler_dx12.dll`).
 if ($FidelityFxDir) {
     $settings.VICTORY_FIDELITYFX_DIR = $FidelityFxDir
-    # The upscaler records into the list it is given; a thin list has none.
-    if (-not $PSBoundParameters.ContainsKey('Thin')) { $settings.VICTORY_THIN = '0' }
+    # The upscaler's dispatch is deferred for a thin list (see `external::defer`),
+    # so `VICTORY_THIN=1` stays on here; `-Thin 0` turns thin lists off.
 }
 # An experiment: these pipelines get no depth test (`VICTORY_NO_DEPTH_PIPELINES`).
 if ($NoDepthPipelines) { $settings.VICTORY_NO_DEPTH_PIPELINES = $NoDepthPipelines }
