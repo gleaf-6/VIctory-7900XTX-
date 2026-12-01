@@ -21,8 +21,8 @@ What that gives, measured on an RX 7600 8 GB / Ryzen 7 5700X:
 | | |
 |---|---|
 | menus, videos, loading screens | 30 fps |
-| the world | **7–10 frames a second** (94–140 ms a frame, by the spot; about 130 ms in the open world at 10–11k draws) |
-| frames shown, with frame generation | **~15–19 a second** |
+| the world | **7–13 frames a second** (79–140 ms a frame, by the spot: 79–84 ms at the spawn's ~4.1k draws, about 130 ms in the open world at 10–11k draws before this change) |
+| frames shown, with frame generation | **~16–22 a second** |
 | picture | whole: lit world, interface, cutscenes (checked by saved frames) |
 
 **This is not a 30 fps experience on that hardware, and it does not claim to
@@ -174,7 +174,7 @@ clears them for the run unless passed with `-Set`, `-More` or its own options.
   declined on purpose; the title builds the same pipelines from its ordinary
   descriptions, so nothing is missing (upstream VIctory #3163).
 - The picture is verified by saved frames; the interface and the cutscenes are
-  expected to be whole in Series S, the menus are 30 fps, the world is 7-10
+  expected to be whole in Series S, the menus are 30 fps, the world is 7-13
   (by the spot).
 
 ## More
